@@ -15,8 +15,8 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Subito Ad API](#subito-ad-api) | `/v2/subito/ad` | 2 | Read one Subito ad from its URL, including price, place, and the published timestamp. |
-| [Subito Search API](#subito-search-api) | `/v2/subito/search` | 2 | List Subito classifieds for a keyword or a search URL, with price, place, and the published date. |
+| [Subito Ad API](#subito-ad-api) | `/v2/subito/ad` | 200 | Read one Subito ad from its URL, including price, place, and the published timestamp. |
+| [Subito Search API](#subito-search-api) | `/v2/subito/search` | 200 | List Subito classifieds for a keyword or a search URL, with price, place, and the published date. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Subito ad from its URL, including price, place, and the published timestamp.
 
-`GET | POST https://api.piloterr.com/v2/subito/ad` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/subito/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -161,7 +161,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List Subito classifieds for a keyword or a search URL, with price, place, and the published date.
 
-`GET | POST https://api.piloterr.com/v2/subito/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/subito/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -335,7 +335,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/subito/ad` **2**, `/v2/subito/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/subito/ad` **200**, `/v2/subito/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Subito API return?
 
