@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Subito Scraper API by Piloterr – scrape Subito data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=subito-scraper"><img src="images/banner.png" alt="Subito Scraper API by Piloterr – scrape Subito data as JSON" width="100%"></a>
 </p>
 
 # Subito Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=subito-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Subito Scraper API** lets you extract public data from Subito as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Subito Ad API** — Read one Subito ad from its URL, including price, place, and the published timestamp.
-- **Subito Search API** — List Subito classifieds for a keyword or a search URL, with price, place, and the published date.
+- **Subito Ad API** — Get one Subito.it classified ad from its URL: title, price, description, photos, town, category and publication time.
+- **Subito Search API** — Search Subito classified ads in Italy by keyword or search URL and get title, price, town, date, description, image and next page as JSON.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Subito Ad API](#subito-ad-api) | `/v2/subito/ad` | 200 | Read one Subito ad from its URL, including price, place, and the published timestamp. |
-| [Subito Search API](#subito-search-api) | `/v2/subito/search` | 200 | List Subito classifieds for a keyword or a search URL, with price, place, and the published date. |
+| [Subito Ad API](#subito-ad-api) | `/v2/subito/ad` | 200 | Get one Subito.it classified ad from its URL |
+| [Subito Search API](#subito-search-api) | `/v2/subito/search` | 200 | Search Subito classified ads in Italy by keyword or search URL and get title, price, town, date, description, image and next page as JSON. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=subito-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Subito Ad API
 
-Read one Subito ad from its URL, including price, place, and the published timestamp.
+Get one Subito.it classified ad from its URL: title, price, description, photos, town, category and publication time.
 
 `GET | POST https://api.piloterr.com/v2/subito/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Subito ad from its URL, including price, place, and the published times
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Subito ad URL. |
+| `query` | string | ✅ | Subito.it ad URL. |
 
 ### Python example
 
@@ -87,6 +87,7 @@ type SubitoAd = {
   name?: string;
   image?: string;
   price?: number;
+  images?: string[];
   category?: string;
   currency?: string;
   location?: string;
@@ -132,6 +133,10 @@ Example response from the API reference, abridged — real values depend on the 
   "name": "Iphone 6s",
   "image": "https://images.sbito.it/api/v1/sbt-ads-images-pro/images/c1/c17bad49-5cd9-4c8a-afd7-0e17f0e430ec?rule=fullscreen-1x-auto",
   "price": 120,
+  "images": [
+    "https://images.sbito.it/api/v1/sbt-ads-images-pro/images/c1/c17bad49-5cd9-4c8a-afd7-0e17f0e430ec?rule=fullscreen-1x-auto",
+    "https://images.sbito.it/api/v1/sbt-ads-images-pro/images/c4/c418ea94-07ae-4560-bba2-02b9c94f1bc5?rule=fullscreen-1x-auto"
+  ],
   "category": "Telefonia",
   "currency": "EUR",
   "location": "Trentino-Alto Adige, Trento (Prov), Mori",
@@ -145,21 +150,22 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `category` | string |  |
-| `currency` | string |  |
-| `location` | string |  |
-| `posted_at` | string |  |
-| `description` | string |  |
-| `price_display` | string |  |
+| `id` | string | Ad number |
+| `url` | string | Canonical ad URL |
+| `name` | string | Ad title |
+| `image` | string | First photo URL |
+| `price` | integer | Numeric price, or null |
+| `images` | string[] | Photo URLs |
+| `category` | string | Subito category |
+| `currency` | string | Currency code |
+| `location` | string | Region, province and town |
+| `posted_at` | string | Publication time, or null |
+| `description` | string | Text written by the seller |
+| `price_display` | string | Price as shown, or null |
 
 ## Subito Search API
 
-List Subito classifieds for a keyword or a search URL, with price, place, and the published date.
+Search Subito classified ads in Italy by keyword or search URL and get title, price, town, date, description, image and next page as JSON.
 
 `GET | POST https://api.piloterr.com/v2/subito/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -167,7 +173,7 @@ List Subito classifieds for a keyword or a search URL, with price, place, and th
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Subito search URL. |
+| `query` | string | ✅ | Keyword, or a subito.it search URL whose path contains /annunci-. A keyword searches used items across Italy. A URL is fetched as given. |
 
 ### Python example
 
@@ -180,7 +186,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/subito/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "iphone",
+        "query": "bici da corsa",
     },
     timeout=120,
 )
@@ -216,7 +222,7 @@ type SubitoSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "iphone",
+  "query": "bici da corsa",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/subito/search?${params}`, {
@@ -237,7 +243,7 @@ POST https://api.piloterr.com/v2/subito/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "iphone"}
+{"query": "bici da corsa"}
 ```
 </details>
 
@@ -275,7 +281,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads of the page: id, name, url, price, price_display, location (town, province), posted_at, description, image, category. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -286,7 +292,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].posted_at` | string |  |
 | `results[].description` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -320,7 +326,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Subito plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Subito plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=subito-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -336,11 +342,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/subito/ad` **200**, `/v2/subito/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/subito/ad` **200**, `/v2/subito/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=subito-scraper) for plans.
 
 ### What data does the Subito API return?
 
-Each endpoint returns structured JSON: **Subito Ad** — `id`, `url`, `name`, `image`, `price`, `category`; **Subito Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].image`, `results[].price`.
+Each endpoint returns structured JSON: **Subito Ad** — `id`, `url`, `name`, `image`, `price`, `images`; **Subito Search** — `results[]`, `results[].id`, `results[].url`, `results[].name`, `results[].image`, `results[].price`.
 
 ### Which languages are supported?
 
@@ -364,31 +370,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=subito-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=subito-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=subito-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=subito-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Subito is a trademark of its respective owner. This repository is not affiliated with or endorsed by Subito. Examples are released under the MIT license.</sub>
